@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raharjo & Rejeki are Getting Married!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Great+Vibes&family=Inter:wght@300;400;500;700&family=Mea+Culpa&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FBF8F3;
+            color: #4a4a4a;
+            overflow: hidden; /* Mencegah scroll saat cover aktif */
+        }
+        .font-great-vibes { font-family: 'Great Vibes', cursive; }
+        .font-dancing-script { font-family: 'Dancing Script', cursive; }
+        .font-mea-culpa { font-family: 'Mea Culpa', cursive; }
+
+        /* --- Animasi Pembuka Buku --- */
+        .perspective-container {
+            perspective: 1500px;
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+        }
+
+        #cover-page {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #FBF8F3;
+            transform-style: preserve-3d;
+            transform-origin: left;
+            transition: transform 1.5s cubic-bezier(0.65, 0, 0.35, 1);
+            z-index: 20;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+        }
+
+        .perspective-container.opened #cover-page {
+            transform: rotateY(-180deg);
+        }
+
+        #main-content {
+            opacity: 0;
+            transition: opacity 1s ease-in-out 0.5s; /* Muncul setelah cover terbuka */
+            position: relative;
+            z-index: 10;
+            overflow-y: auto;
+            height: 100vh;
+        }
+
+        .perspective-container.opened #main-content {
+            opacity: 1;
+        }
+        
+        .perspective-container.opened {
+             overflow-y: auto;
+        }
+
+        .cover-back {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: #e9e4dc;
+            transform: rotateY(180deg);
+            backface-visibility: hidden;
+        }
+
+        .cover-content {
+            backface-visibility: hidden;
+        }
+
+        /* --- Animasi Glitch --- */
+        .glitch {
+            position: relative;
+            font-weight: bold;
+            color: #8c785e;
+        }
+        .glitch::before,
+        .glitch::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white; /* Match the story section background */
+        }
+        .glitch::before {
+            left: 2px;
+            text-shadow: -1px 0 red;
+            animation: glitch-anim-1 2s infinite linear alternate-reverse;
+        }
+        .glitch::after {
+            left: -2px;
+            text-shadow: -1px 0 blue;
+            animation: glitch-anim-2 2s infinite linear alternate-reverse;
+        }
+        @keyframes glitch-anim-1 {
+            0% { clip-path: inset(45% 0 50% 0); } 25% { clip-path: inset(10% 0 82% 0); } 50% { clip-path: inset(80% 0 1% 0); } 75% { clip-path: inset(30% 0 55% 0); } 100% { clip-path: inset(95% 0 2% 0); }
+        }
+        @keyframes glitch-anim-2 {
+            0% { clip-path: inset(70% 0 25% 0); } 25% { clip-path: inset(5% 0 92% 0); } 50% { clip-path: inset(60% 0 30% 0); } 75% { clip-path: inset(40% 0 58% 0); } 100% { clip-path: inset(80% 0 5% 0); }
+        }
+
+
+        /* Styling tambahan */
+        .hero-section {
+            height: 100vh;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .guestbook-card {
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #FBF8F3; }
+        ::-webkit-scrollbar-thumb { background: #c5b9a8; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #b3a594; }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div id="perspective-container" class="perspective-container">
+        
+        <!-- Halaman utama yang bisa di-scroll -->
+        <main id="main-content">
+            <!-- Bagian Hero -->
+            <section class="hero-section flex items-center justify-center text-center text-white p-6" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.pexels.com/photos/19714747/pexels-photo-19714747.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1');">
+                <div class="bg-black bg-opacity-50 p-8 rounded-lg">
+                    <h1 class="font-great-vibes text-6xl md:text-8xl mb-4">Raharjo dan Rejeki</h1>
+                    <p class="text-lg md:text-xl font-light">Menghitung hari menuju Lembaran baru dalam hidup kami.</p>
+                    <div class="mt-8 border-t border-b border-gray-400 py-4 inline-block">
+                        <p class="text-md md:text-lg">Akan melangsungkan Pernikahan pada:</p>
+                        <p class="font-bold text-xl md:text-2xl mt-2">Rabu, 8 Oktober 2025</p>
+                        <p class="text-sm md:text-base mt-1">di KUA Kecamatan Gajahmungkur, Semarang</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bagian Kisah Kami -->
+            <section class="py-16 md:py-24 bg-white" id="story">
+                <div class="container mx-auto px-6 max-w-4xl">
+                    <h2 class="font-great-vibes text-5xl md:text-6xl text-center mb-12 text-[#8c785e]">Kisah Kami</h2>
+                    
+                    <div class="space-y-12 text-justify leading-relaxed">
+                        <div>
+                            <h3 class="font-bold text-xl mb-3 text-center">Sebuah <span class="glitch" data-text="Glitch">Glitch</span> di Festival Seberang</h3>
+                            <p>Di semesta yang penuh skenario, takdir kadang menyelipkan <em><span class="glitch" data-text="glitch">glitch</span></em>—sebuah anomali indah di tempat yang paling tak terduga. Cerita kami tidak lahir dari skenario yang tertulis, melainkan dari sebuah kebetulan di festival budaya Jepang di kampus seberang. Hari itu, 31 Mei 2015, aku hanyalah seorang calon maba yang sedang mengintip dunia perkuliahan. Dia, seorang <em>senpai</em> dari kampus yang kelak menjadi milik kami berdua. Di antara riuh rendah acara, sebuah perkenalan singkat terjadi. Tak ada yang menyangka, percikan kecil di festival itu adalah <em>big bang</em> dari semesta kami sendiri.</p>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row items-center gap-8 my-12">
+                            <img src="https://i.imgur.com/M8pgqLh.jpeg" alt="Foto Kenangan Masa Kuliah" class="w-full md:w-1/2 rounded-lg shadow-lg">
+                            <div>
+                               <h3 class="font-bold text-xl mb-3 text-center">Koridor Takdir</h3>
+                                <p>Benar saja, takdir menuntun kami ke almamater yang sama. Dari koridor kampus (kampus <em>kami</em>, kali ini), ruang kelas, hingga papan tulis rapat organisasi, semesta seolah terus-menerus menarik kami ke orbit yang sama. Sapaan "senpai-kouhai" perlahan luntur, digantikan oleh tawa yang beresonansi dan percakapan yang tak kenal titik. Hingga pada 4 Mei 2016, kami memutuskan untuk berhenti menjadi anomali. Kami memilih untuk menjadi sebuah konstanta, menulis takdir kami sendiri.</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <h3 class="font-bold text-xl mb-3 text-center">3.444 Fajar dan Zona Waktu</h3>
+                            <p>Perjalanan kami terbentang sepanjang 3.444 fajar dan senja, sebagian besar di antaranya dipisahkan oleh Samudra Pasifik. Lima tahun LDR mengajarkan kami bahasa cinta yang baru: bahasa penantian. Layar gawai menjadi portal ajaib, zona waktu menjadi melodi rindu, dan setiap pertemuan singkat menjadi festival kami sendiri—lebih berharga dari pertemuan pertama kami. Jarak tidak merenggangkan, ia justru menyuling rasa kami menjadi esensi paling murni: sebuah komitmen yang tak lekang oleh kilometer.</p>
+                        </div>
+
+                         <div class="flex flex-col md:flex-row-reverse items-center gap-8 my-12">
+                            <img src="https://i.imgur.com/ygut4YB.jpeg" alt="Foto Kenangan LDR" class="w-full md:w-1/2 rounded-lg shadow-lg">
+                            <div>
+                                <h3 class="font-bold text-xl mb-3 text-center">Ke Abadian, dan Melampauinya</h3>
+                                <p>Dan kini, setelah ribuan hari penantian, kami tiba di gerbang abadi kami. Pada 8 Oktober 2025, kami menyatukan dua dunia, dua zona waktu, dan dua hati menjadi satu. Ini bukan garis finis, melainkan titik awal dari petualangan terbesar kami. Sebuah perjalanan menuju tak terbatas, dan melampauinya.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bagian Galeri -->
+            <section class="py-16 md:py-24 bg-[#FBF8F3]">
+                 <div class="container mx-auto px-6 max-w-6xl">
+                     <h2 class="font-great-vibes text-5xl md:text-6xl text-center mb-12 text-[#8c785e]">Kind words from the Dearest</h2>
+                     <div class="grid grid-cols-2 md:grid-cols-3 gap-8">
+                        <div>
+                            <div class="aspect-[3/4] rounded-lg shadow-lg overflow-hidden">
+                                <img src="https://i.pinimg.com/736x/af/25/f0/af25f048d047c8b67e6b957693241d90.jpg" alt="Foto Galeri 1" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <p class="text-center mt-3 text-sm text-gray-600 italic">"Katanya mau nikah sama aku..."</p>
+                        </div>
+                        <div>
+                            <div class="aspect-[3/4] rounded-lg shadow-lg overflow-hidden">
+                               <img src="https://pbs.twimg.com/media/GEoAqIla4AEma1f?format=jpg&name=large" alt="Foto Galeri 2" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <p class="text-center mt-3 text-sm text-gray-600 italic">"Dingin..."</p>
+                        </div>
+                        <div>
+                            <div class="aspect-[3/4] rounded-lg shadow-lg overflow-hidden">
+                                <img src="https://i.pinimg.com/736x/55/6b/3f/556b3f3f788fce10758ee15f6d138a25.jpg" alt="Foto Galeri 3" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <p class="text-center mt-3 text-sm text-gray-600 italic">"Kalian luar biasa~"</p>
+                        </div>
+                        <div>
+                            <div class="aspect-[3/4] rounded-lg shadow-lg overflow-hidden">
+                                 <img src="https://i.imgur.com/uCySZn3.png" alt="Foto Galeri 4" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <p class="text-center mt-3 text-sm text-gray-600 italic">"Alhamdulilah ya wow"</p>
+                        </div>
+                        <div>
+                            <div class="aspect-[3/4] rounded-lg shadow-lg overflow-hidden">
+                                 <img src="https://attachments.timetreeapp.com/public_event/c7b8/2024-06-17/0-1718663733946.jpg" alt="Foto Galeri 5" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                            </div>
+                             <p class="text-center mt-3 text-sm text-gray-600 italic">"Congratss yaaaa~"</p>
+                        </div>
+                        <div>
+                            <div class="aspect-[3/4] rounded-lg shadow-lg overflow-hidden">
+                               <img src="https://i.pinimg.com/736x/31/89/bb/3189bbc62b7eca7d55cba9b0ce374ae2.jpg" alt="Foto Galeri 6" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
+                            </div>
+                            <p class="text-center mt-3 text-sm text-gray-600 italic">"Oh gitu..."</p>
+                        </div>
+                     </div>
+                 </div>
+            </section>
+            
+            <!-- Bagian Hitung Mundur -->
+            <section class="py-16 md:py-24 bg-white">
+                <div class="container mx-auto px-6 max-w-3xl text-center">
+                    <h2 class="font-great-vibes text-5xl md:text-6xl text-center mb-12 text-[#8c785e]">Menuju Hari Bahagia</h2>
+                    <div id="countdown" class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-8">
+                        <div class="bg-gray-50 p-6 rounded-lg shadow-inner">
+                            <div id="days" class="text-4xl md:text-6xl font-bold text-[#8c785e]">0</div>
+                            <div class="text-sm uppercase tracking-widest mt-2">Hari</div>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg shadow-inner">
+                            <div id="hours" class="text-4xl md:text-6xl font-bold text-[#8c785e]">0</div>
+                            <div class="text-sm uppercase tracking-widest mt-2">Jam</div>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg shadow-inner">
+                            <div id="minutes" class="text-4xl md:text-6xl font-bold text-[#8c785e]">0</div>
+                            <div class="text-sm uppercase tracking-widest mt-2">Menit</div>
+                        </div>
+                        <div class="bg-gray-50 p-6 rounded-lg shadow-inner">
+                            <div id="seconds" class="text-4xl md:text-6xl font-bold text-[#8c785e]">0</div>
+                            <div class="text-sm uppercase tracking-widest mt-2">Detik</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Footer -->
+            <footer class="text-center py-10 bg-[#FBF8F3]">
+                <p class="font-great-vibes text-4xl text-[#8c785e]">Raharjo dan Rejeki</p>
+                <p class="text-sm mt-2 text-gray-500">Terima kasih atas doa dan restu Anda.</p>
+            </footer>
+
+        </main>
+
+        <!-- Halaman Sampul (Cover) -->
+        <div id="cover-page">
+            <div class="cover-content text-center p-6 w-full h-full flex flex-col items-center justify-center" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.pexels.com/photos/1576405/pexels-photo-1576405.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=1'); background-size: cover; background-position: center;">
+                 <div class="bg-black bg-opacity-20 p-8 rounded-lg backdrop-blur-sm">
+                    <h1 class="font-dancing-script text-7xl md:text-9xl text-white mb-4 flex items-center justify-center">
+                        <span>R</span>
+                        <span class="text-[60%] mx-1">&amp;</span>
+                        <span>R</span>
+                    </h1>
+                    <p class="font-serif text-2xl md:text-3xl text-white leading-relaxed tracking-wide">We've waited 3444 days for this.<br>Be amazed accordingly.</p>
+                    <button id="open-button" class="mt-10 bg-[#8c785e] text-white py-3 px-8 rounded-full text-lg font-semibold hover:bg-[#7a6851] transition-all duration-300 transform hover:scale-105 shadow-lg flex items-center justify-center gap-3">
+                        Open our Story
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+                    </button>
+                </div>
+            </div>
+            <div class="cover-back"></div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const openButton = document.getElementById('open-button');
+            const perspectiveContainer = document.getElementById('perspective-container');
+            const body = document.body;
+            const storySection = document.getElementById('story');
+            const mainContent = document.getElementById('main-content');
+
+            openButton.addEventListener('click', () => {
+                perspectiveContainer.classList.add('opened');
+                body.style.overflow = 'auto'; // Mengizinkan scroll setelah cover terbuka
+                
+                setTimeout(() => {
+                    mainContent.scrollTo({ top: 0, behavior: 'smooth' });
+                }, 1500);
+            });
+            
+            // Countdown Timer Logic
+            const countdownDate = new Date("Oct 8, 2025 09:00:00").getTime();
+            const countdownFunction = setInterval(() => {
+                const now = new Date().getTime();
+                const distance = countdownDate - now;
+
+                if (distance < 0) {
+                    clearInterval(countdownFunction);
+                    document.getElementById("countdown").innerHTML = "<div class='col-span-2 md:col-span-4 text-2xl font-great-vibes'>We are officially married!</div>";
+                } else {
+                    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                    document.getElementById("days").innerText = days;
+                    document.getElementById("hours").innerText = hours;
+                    document.getElementById("minutes").innerText = minutes;
+                    document.getElementById("seconds").innerText = seconds;
+                }
+            }, 1000);
+
+            // Re-apply glitch text to pseudo-elements on background change
+            const glitchElements = document.querySelectorAll('.glitch');
+            const storyBgColor = window.getComputedStyle(storySection).backgroundColor;
+            glitchElements.forEach(el => {
+                el.style.setProperty('--story-bg', storyBgColor);
+            });
+        });
+    </script>
+</body>
+</html>
